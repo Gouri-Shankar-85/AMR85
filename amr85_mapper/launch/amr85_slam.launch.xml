@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- Get package share directory for diffbot_description -->
+    <let name="pkg_share" value="$(find-pkg-share amr85_mapper)" />
+    
+    <!-- Parameters -->
+    <let name="slam_params_file" value="$(var pkg_share)/config/mapper_params_online_async.yaml" />
+    <let name="use_sim_time" value="true" />
+    
+    <!-- SLAM Toolbox Launch -->
+    <include file="$(find-pkg-share slam_toolbox)/launch/online_async_launch.py">
+        <arg name="slam_params_file" value="$(var slam_params_file)" />
+        <arg name="use_sim_time" value="$(var use_sim_time)" />
+    </include>
+</launch>

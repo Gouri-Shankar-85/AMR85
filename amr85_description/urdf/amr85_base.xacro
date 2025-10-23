@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <link name="base_footprint">
+    </link>
+
+    <joint name="base_link_footprint_joint" type="fixed">
+        <parent link="base_footprint" />
+        <child link="base_link" />
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+    </joint>
+
+    <link name="base_link">
+        <inertial>
+            <origin
+                xyz="0.00013535 0.00019643 0.023569"
+                rpy="0 0 0" />
+            <mass value="1.6708" />
+            <inertia
+                ixx="0.026545"
+                ixy="-2.9441E-06"
+                ixz="-3.51E-07"
+                iyy="0.011689"
+                iyz="-5.0764E-07"
+                izz="0.036332" />
+        </inertial>
+
+        <visual>
+            <origin
+                xyz="0 0 0"
+                rpy="0 0 0" />
+            <geometry>
+                <mesh
+                    filename="file://$(find amr85_description)/meshes/base_link.STL" />
+            </geometry>
+            <material name="orange" />
+        </visual>
+
+        <collision>
+            <origin
+                xyz="0 0 0"
+                rpy="0 0 0" />
+            <geometry>
+                <mesh
+                    filename="file://$(find amr85_description)/meshes/base_link.STL" />
+            </geometry>
+        </collision>
+    </link>
+  
+</robot>

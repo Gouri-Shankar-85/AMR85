@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <link name="laser">
+        <inertial>
+            <origin
+                xyz="-5.0399E-10 2.456E-08 1.011E-10"
+                rpy="0 0 0" />
+            <mass value="0.14453" />
+            <inertia
+                ixx="6.8258E-05"
+                ixy="9.7802E-09"
+                ixz="1.768E-13"
+                iyy="7.155E-05"
+                iyz="3.2574E-13"
+                izz="0.00011727" />
+        </inertial>
+
+        <visual>
+            <origin
+                xyz="0 0 0"
+                rpy="0 0 0" />
+            <geometry>
+                <mesh
+                    filename="file://$(find amr85_description)/meshes/lidar.STL" />
+            </geometry>
+            <material name="black" />
+        </visual>
+
+        <collision>
+            <origin
+                xyz="0 0 0"
+                rpy="0 0 0" />
+            <geometry>
+                <mesh
+                    filename="file://$(find amr85_description)/meshes/lidar.STL" />
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="laser_joint" type="fixed">
+        <origin
+            xyz="0.00014469 0.00020988 0.089685"
+            rpy="0 0 0" />
+        <parent
+            link="base_link" />
+        <child
+            link="laser" />
+        <axis
+            xyz="0 0 1" />
+    </joint>
+
+</robot>

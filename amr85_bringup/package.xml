@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>amr85_bringup</name>
+  <version>0.0.0</version>
+  <description>Contains the launch and controller files of the AMR85</description>
+  <maintainer email="sskzm5585@gmail.com">Gouri Shankar</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+
+  <!-- ROS2 Control Dependencies -->
+  <depend>controller_manager</depend>
+  <depend>joint_state_broadcaster</depend>
+  <depend>diff_drive_controller</depend> 
+
+  <!-- ROS2 Control for Ignition -->
+  <depend>ign_ros2_control</depend>
+
+  <!-- Robot Description -->
+  <depend>robot_state_publisher</depend>
+
+  <!-- Launch and YAML support -->
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>amr85_description</exec_depend>
+  <!-- ROS2 Core Messages and Control -->
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>control_msgs</depend>
+  <depend>trajectory_msgs</depend>
+
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

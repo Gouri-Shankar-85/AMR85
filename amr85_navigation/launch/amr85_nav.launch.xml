@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- Arguments -->
+    <arg name="map_name" default="map_2"/>
+    <arg name="use_sim_time" default="True"/>
+    <arg name="autostart" default="True"/>
+    <arg name="params_file" default="$(find-pkg-share amr85_navigation)/config/amr85_nav2_params.yaml"/>
+    
+    <!-- Map file path -->
+    <arg name="map_file" default="$(find-pkg-share amr85_mapper)/maps/$(var map_name).yaml"/>
+
+    <node
+        pkg="tf2_ros"
+        exec="static_transform_publisher"
+        name="map_to_odom_publisher"
+        output="screen"
+        args="0 0 0 0 0 0 map odom">
+        <param name="use_sim_time" value="true"/>
+    </node>
+
+
+    <!-- Nav2 Bringup Launch -->
+    <include file="$(find-pkg-share nav2_bringup)/launch/bringup_launch.py">
+        <arg name="map" value="$(var map_file)"/>
+        <arg name="use_sim_time" value="$(var use_sim_time)"/>
+        <arg name="params_file" value="$(var params_file)"/>
+        <arg name="autostart" value="$(var autostart)"/>
+    </include>
+    
+    <!-- RViz2 (optional) -->
+    <!-- <node pkg="rviz2" exec="rviz2" name="rviz2" output="screen">
+        <param name="use_sim_time" value="$(var use_sim_time)"/>
+        <arg name="-d" value="$(find-pkg-share amr85_navigation)/rviz/amr85_navigation.rviz"/>
+    </node> -->
+
+</launch>
